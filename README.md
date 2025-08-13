@@ -15,7 +15,7 @@ This application runs a comprehensive ETL (Extract, Transform, Load) pipeline th
 
 - Python 3.10+
 - PostgreSQL 12+
-- CoinCap API access (optional token for higher rate limits)
+- CoinCap API access (bearer token)
 
 ## Project Structure
 
@@ -34,8 +34,6 @@ desafio_tecnico_cadastra/
 ├── transform/
 │   └── coincap_currency_transformation.py  # Data transformation
 ├── etl.py                       # Main ETL orchestration
-├── requirements.txt              # Python dependencies
-├── .env.example                 # Environment variables template
 ├── .gitignore                   # Git ignore rules
 └── README.md                    # This file
 ```
@@ -72,14 +70,19 @@ pip install -r requirements.txt
 
 ### 4. Environment Configuration
 
-Copy the environment template and configure your settings:
+You can also set the environment variables directly in your shell session. Example files are provided for convenience:
+
+-   `linux_env.sh`: For Linux/macOS users, use `source linux_env.sh` to set the variables in your current session.
+-   `windows_env.bat`: For Windows users, run `windows_env.bat` to set the variables in your current command prompt session.
+
+**Important:** If you use this method, remember that the variables will only be active in the current shell session.
 
 ```bash
-# Copy the template
-cp env_template.txt .env
+# Linux/macOS
+linux_env.sh
 
-# Edit .env with your actual values
-```
+# Windows Command Prompt
+windows_env.bat
 
 #### Environment Variables
 
@@ -95,7 +98,7 @@ cp env_template.txt .env
 | `MODE` | Application mode (running/initialize) | running | No |
 | `LOG_LEVEL` | Logging level | INFO | No |
 
-### 5. Database Setup
+### 5. Database Setup (only if the database never was instanciated)
 
 #### Option A: Using the ETL Application
 
@@ -105,16 +108,6 @@ export MODE=initialize
 
 # Run the ETL application
 python etl.py
-```
-
-#### Option B: Manual Database Setup
-
-```bash
-# Connect to PostgreSQL
-psql -U your_user -d your_database
-
-# Run the schema file
-\i db/schema.sql
 ```
 
 ## Database Schema
@@ -154,23 +147,12 @@ Optimized indexes for common query patterns:
 - Asset ID lookups
 - Price and market cap analysis
 
-## Usage
+## Running
 
 ### Running the ETL Pipeline
 
 ```bash
-# Normal operation
-python etl.py
-
-# Or with explicit mode
-export MODE=running
-python etl.py
-```
-
-### Initialize Database Only
-
-```bash
-export MODE=initialize
+export MODE=running (Linux) or set MODE=running (Windows)
 python etl.py
 ```
 
@@ -230,14 +212,6 @@ The application includes comprehensive error handling:
 2. Update transformation functions
 3. Add appropriate indexes for new fields
 
-### Testing
-
-```bash
-# Run with test mode
-export MODE=test
-python etl.py
-```
-
 ## Troubleshooting
 
 ### Common Issues
@@ -270,22 +244,3 @@ SELECT * FROM logs WHERE log_type = 'api' ORDER BY log_time DESC LIMIT 10;
 SELECT * FROM logs WHERE log_type = 'process' ORDER BY log_time DESC LIMIT 10;
 ```
 
-## License
-
-MIT License - see LICENSE file for details.
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## Support
-
-For issues and questions:
-- Check the logs for error details
-- Review the environment configuration
-- Verify database connectivity
-- Check CoinCap API status
